@@ -59,17 +59,17 @@
     "type": "github",
     "owner": "NixOS",
     "repo": "nixpkgs",
-    "rev": "619c39f6eac5d1ed6b8f073a9414baf7034b2356",
-    "narHash": "sha256-oa2P5WZer1A4wuhatl92JyHHEjrrOdIyuvTuI5LUi9Q=",
-    "lastModified": 1795371335
+    "rev": "89db5ee865dba0736efc680a51a726e7fb4152d7",
+    "narHash": "sha256-GQaco7rqSvNRvle/ovUilH8+DOKHQCsgecY0SHQp0Ww=",
+    "lastModified": 1795866654
   },
   "nlock": {
     "type": "github",
     "owner": "OldUser101",
     "repo": "nlock",
-    "rev": "f64f96dd6661d39d12e29cd69fafef69b4091c91",
-    "narHash": "sha256-A5qkX1e+PVcjjWqdW4TANeU4bnqMAF/ZYeqpK8F9iqY=",
-    "lastModified": 1794570825
+    "rev": "1957fbad56f75ce0d34dd03eca345e85fff9a359",
+    "narHash": "sha256-4JUsVzeWF1qW2c4yTHCAaC3Qw6/CvqCs8alE3wzmMRA=",
+    "lastModified": 1795908532
   },
   "nqdc": {
     "type": "git",
