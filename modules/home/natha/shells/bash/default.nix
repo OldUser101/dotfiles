@@ -58,6 +58,10 @@ in
           sudo mount -o uid=$UID $@
         }
 
+        dquot() {
+          while IFS= read -r line; do printf '"%s"\n' "$line"; done
+        }
+
         hr() {
             local line
             printf -v line '%*s' "$(tput cols)" ""
