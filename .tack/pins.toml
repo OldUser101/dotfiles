@@ -16,7 +16,7 @@ url = "gh:NixOS/nixpkgs/nixpkgs-unstable"
 url = "gh:nix-community/home-manager"
 
 [inputs.nlock]
-url = "olduser:nlock"
+url = "ngill:nlock"
 exclude_follow = ["nixpkgs"]
 
 [inputs.lic]
@@ -24,10 +24,6 @@ url = "olduser:lic"
 
 [inputs.sway]
 url = "olduser:sway"
-
-[inputs.onyx]
-url = "olduser:onyx"
-exclude_follow = ["nixpkgs"]
 
 [inputs.wl-overlay]
 url = "ngill:wl-overlay"
@@ -48,6 +44,7 @@ url = "ngill:personal-site"
 
 [inputs.nqdc]
 url = "ngill:nqdc"
+exclude_follow = ["nixpkgs"]
 
 [inputs.git-hooks]
 url = "gh:cachix/git-hooks.nix"

@@ -1,5 +1,14 @@
 { system, inputs, ... }:
 
+let
+  mkInputPair = name: {
+    inherit name;
+    input = name;
+  };
+
+  mkDefaultOverlays =
+    xs: builtins.map (x: (_: _: { ${x.name} = inputs.${x.input}.packages.${system}.default; })) xs;
+in
 [
   (import ./mpv.nix)
   (import ./kak-jj.nix)
@@ -9,7 +18,10 @@
   (import ./niko-cursors.nix)
   (import ./miku-cursor-linux.nix)
   (import ./zandronum.nix)
-  (import ./lic.nix { inherit system inputs; })
-  (import ./nlock.nix { inherit system inputs; })
   (import ./way-edges.nix { inherit system inputs; })
 ]
+++ (mkDefaultOverlays [
+  (mkInputPair "lic")
+  (mkInputPair "nlock")
+  (mkInputPair "nqdc")
+])

@@ -75,17 +75,9 @@
     "type": "git",
     "url": "https://git.ngill.net/nqdc.git",
     "ref": "HEAD",
-    "rev": "2581a570d5956b4de5a25d2f5262fc7848878a41",
-    "narHash": "sha256-P2yM0USvI01jddBbRfCHHU98NByK8MNToinw0kTmLDU=",
-    "lastModified": 1791106667
-  },
-  "onyx": {
-    "type": "github",
-    "owner": "OldUser101",
-    "repo": "onyx",
-    "rev": "99d7e118e7cf37fe7ff5bb4534628ead951efb80",
-    "narHash": "sha256-0ys1n7o875pLeUVBX2xMe0ld8sQrfpUiFElDdhjeQDo=",
-    "lastModified": 1778344663
+    "rev": "61bb35c8308fb78da78f4e8dbe802f14f0def1be",
+    "narHash": "sha256-w10VFxx4AS+N2fyR+YZWEejXHfXBBv59RBkuUww746c=",
+    "lastModified": 1796752247
   },
   "sway": {
     "type": "github",

@@ -17,11 +17,9 @@
       lib = nixpkgs.lib;
 
       overlays = [
-        inputs.onyx.overlays.onyx
         inputs.sway.overlays.sway-unwrapped
         inputs.wl-overlay.overlays.wl-overlay
         inputs.wl-overlay_cava.overlays.wl-overlay_cava
-        inputs.nqdc.overlays.nqdc
       ]
       ++ (import ./overlays { inherit system inputs; });
 
@@ -51,8 +49,9 @@
         src = ./.;
         hooks.nixfmt.enable = true;
       };
-
-      hosts = {
+    in
+    {
+      nixosConfigurations = {
         natha-e2hyref = systems.mkSystem {
           inherit system;
           name = "natha-e2hyref";
@@ -77,11 +76,6 @@
           stateVersion = "26.05";
         };
       };
-    in
-    {
-      nixosConfigurations = hosts;
-
-      hydraJobs = pkgs.lib.mapAttrs (_: cfg: cfg.config.system.build.toplevel) hosts;
 
       packages.${system}.gen-suffix = pkgs.stdenv.mkDerivation {
         name = "gen-suffix";
