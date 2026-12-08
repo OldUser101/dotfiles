@@ -61,17 +61,6 @@ let
       };
     };
 
-    "natha-vrdhq85".olduser101 = {
-      sway.enable = true;
-      mango.enable = false;
-      nlock.enable = false;
-      swaylock.enable = true;
-      waybar.enable = true;
-      wl-overlay.enable = false;
-      swayidle.screenLocker = "${pkgs.swaylock}/bin/swaylock";
-      sway.screenLocker = "${pkgs.swaylock}/bin/swaylock";
-    };
-
     "natha-5334qwx" = {
       home.packages = with pkgs; [
         sonobus

@@ -66,12 +66,6 @@
           stateVersion = "25.11";
         };
 
-        natha-vrdhq85 = systems.mkSystem {
-          inherit system;
-          name = "natha-vrdhq85";
-          stateVersion = "26.05";
-        };
-
         natha-5334qwx = systems.mkSystem {
           inherit system;
           name = "natha-5334qwx";

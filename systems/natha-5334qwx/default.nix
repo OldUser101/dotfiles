@@ -33,7 +33,7 @@
     };
 
     i18n = { };
-    misc.update = true;
+    misc.update = { };
     network.tailscale = true;
     power.profile = "laptop";
 
@@ -64,11 +64,13 @@
   extraNixosModules = [
     inputs.nlock.nixosModules.default
     inputs.agenix.nixosModules.default
+    inputs.lanzaboote.nixosModules.lanzaboote
   ];
   extraHomeManagerModules = [
     inputs.nlock.homeManagerModules.default
     inputs.way-edges.homeManagerModules.default
     inputs.agenix.homeManagerModules.default
     inputs.wl-overlay.homeManagerModules.wl-overlay
+    inputs.mango.hmModules.mango
   ];
 }
