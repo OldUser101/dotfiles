@@ -304,6 +304,16 @@ in
       programs.nix-ld.enable = true;
     }
     {
+      nix.buildMachines = [
+        {
+          hostName = "localhost";
+          system = "x86_64-linux";
+          maxJobs = 4;
+          speedFactor = 1;
+          supportedFeatures = [ ];
+          mandatoryFeatures = [ ];
+        }
+      ];
       services.hydra = {
         enable = true;
         listenHost = "127.0.0.1";
