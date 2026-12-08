@@ -67,9 +67,9 @@
     "type": "github",
     "owner": "OldUser101",
     "repo": "nlock",
-    "rev": "1957fbad56f75ce0d34dd03eca345e85fff9a359",
-    "narHash": "sha256-4JUsVzeWF1qW2c4yTHCAaC3Qw6/CvqCs8alE3wzmMRA=",
-    "lastModified": 1795908532
+    "rev": "9551207be816d20e19ea20f6d378b5af917b67c7",
+    "narHash": "sha256-qpIXJICKE5EZ3Dc6rGfEf5QbDGhvcP5SSwTv9LW4bIg=",
+    "lastModified": 1796744257
   },
   "nqdc": {
     "type": "git",
