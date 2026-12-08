@@ -78,10 +78,10 @@ with builtins;
               max-jobs = lib.mkDefault cpuCores;
               trusted-users = [ "@wheel" ];
               substituters = [
-                "https://olduser101.cachix.org"
+                "https://cache.ngill.net"
               ];
               trusted-public-keys = [
-                "olduser101.cachix.org-1:DVqbs5NGDnwbI2VayMHpy/4mHF7O7mYhMuhjvT6fOLI="
+                "cache.ngill.net:FVqwXGRsljmpmNvTBzRJKwLv+8V/Qteh7zTyuDW/xFM="
               ];
               experimental-features = [
                 "nix-command"

@@ -52,9 +52,8 @@
         src = ./.;
         hooks.nixfmt.enable = true;
       };
-    in
-    {
-      nixosConfigurations = {
+
+      hosts = {
         natha-e2hyref = systems.mkSystem {
           inherit system;
           name = "natha-e2hyref";
@@ -85,6 +84,11 @@
           stateVersion = "26.05";
         };
       };
+    in
+    {
+      nixosConfigurations = hosts;
+
+      hydraJobs = pkgs.lib.mapAttrs (_: cfg: cfg.config.system.build.toplevel) hosts;
 
       packages.${system}.gen-suffix = pkgs.stdenv.mkDerivation {
         name = "gen-suffix";

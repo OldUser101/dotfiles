@@ -220,6 +220,12 @@ in
           "znc.ngill.net".extraConfig = ''
             reverse_proxy 127.0.0.1:5000
           '';
+          "hydra.ngill.net".extraConfig = ''
+            reverse_proxy 127.0.0.1:3000
+          '';
+          "cache.ngill.net".extraConfig = ''
+            reverse_proxy 127.0.0.1:5000
+          '';
         };
       };
 
@@ -291,6 +297,34 @@ in
 
       # i can't be bothered okay?
       programs.nix-ld.enable = true;
+    }
+    {
+      services.hydra = {
+        enable = true;
+        listenHost = "127.0.0.1";
+        port = 3000;
+        hydraURL = "https://hydra.ngill.net";
+        notificationSender = "hydra@localhost";
+        useSubstitutes = true;
+      };
+
+      services.nix-serve = {
+        enable = true;
+        package = pkgs.nix-serve-ng;
+        bindAddress = "127.0.0.1";
+        port = 5000;
+        secretKeyFile = "/var/lib/secrets/cache-priv-key.pem";
+      };
+    }
+    {
+      nix = {
+        settings.auto-optimise-store = true;
+        gc = {
+          automatic = true;
+          dates = "daily";
+          options = "--delete-older-than 7d";
+        };
+      };
     }
     ({ config, ... }: {
       environment.systemPackages = [
