@@ -10,5 +10,6 @@
   (import ./miku-cursor-linux.nix)
   (import ./zandronum.nix)
   (import ./lic.nix { inherit system inputs; })
+  (import ./nlock.nix { inherit system inputs; })
   (import ./way-edges.nix { inherit system inputs; })
 ]

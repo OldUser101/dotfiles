@@ -17,7 +17,6 @@
       lib = nixpkgs.lib;
 
       overlays = [
-        inputs.nlock.overlays.nlock
         inputs.onyx.overlays.onyx
         inputs.sway.overlays.sway-unwrapped
         inputs.wl-overlay.overlays.wl-overlay
