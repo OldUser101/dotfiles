@@ -229,6 +229,11 @@ in
         };
       };
 
+      systemd.services.caddy = {
+        after = [ "tailscaled.service" ];
+        requires = [ "tailscaled.service" ];
+      };
+
       services.znc = {
         enable = true;
         mutable = true;
