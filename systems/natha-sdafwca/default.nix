@@ -304,16 +304,6 @@ in
       programs.nix-ld.enable = true;
     }
     {
-      nix.buildMachines = [
-        {
-          hostName = "localhost";
-          system = "x86_64-linux";
-          maxJobs = 4;
-          speedFactor = 1;
-          supportedFeatures = [ ];
-          mandatoryFeatures = [ ];
-        }
-      ];
       services.hydra = {
         enable = true;
         listenHost = "127.0.0.1";
@@ -321,6 +311,23 @@ in
         hydraURL = "https://hydra.ngill.net";
         notificationSender = "hydra@localhost";
         useSubstitutes = true;
+
+        queueRunner.grpc = {
+          address = "[::1]";
+          port = 50051;
+        };
+      };
+
+      services.hydra-builder = {
+        enable = true;
+        queueRunnerAddr = "http://[::1]:50051";
+
+        settings = {
+          systems = [ "x86_64-linux" ];
+          maxJobs = 4;
+          buildCores = 4;
+          useSubstitutes = true;
+        };
       };
 
       services.nix-serve = {
