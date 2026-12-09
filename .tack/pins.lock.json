@@ -64,20 +64,20 @@
     "lastModified": 1796459985
   },
   "nlock": {
-    "type": "github",
-    "owner": "OldUser101",
-    "repo": "nlock",
-    "rev": "9551207be816d20e19ea20f6d378b5af917b67c7",
-    "narHash": "sha256-qpIXJICKE5EZ3Dc6rGfEf5QbDGhvcP5SSwTv9LW4bIg=",
-    "lastModified": 1796744257
+    "type": "git",
+    "url": "https://git.ngill.net/nlock.git",
+    "ref": "HEAD",
+    "rev": "1957fbad56f75ce0d34dd03eca345e85fff9a359",
+    "narHash": "sha256-4JUsVzeWF1qW2c4yTHCAaC3Qw6/CvqCs8alE3wzmMRA=",
+    "lastModified": 1795908532
   },
   "nqdc": {
     "type": "git",
     "url": "https://git.ngill.net/nqdc.git",
     "ref": "HEAD",
-    "rev": "61bb35c8308fb78da78f4e8dbe802f14f0def1be",
-    "narHash": "sha256-w10VFxx4AS+N2fyR+YZWEejXHfXBBv59RBkuUww746c=",
-    "lastModified": 1796752247
+    "rev": "2581a570d5956b4de5a25d2f5262fc7848878a41",
+    "narHash": "sha256-P2yM0USvI01jddBbRfCHHU98NByK8MNToinw0kTmLDU=",
+    "lastModified": 1791106667
   },
   "sway": {
     "type": "github",

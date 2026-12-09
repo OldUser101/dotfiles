@@ -17,6 +17,8 @@
       lib = nixpkgs.lib;
 
       overlays = [
+        inputs.nqdc.overlays.nqdc
+        inputs.nlock.overlays.nlock
         inputs.sway.overlays.sway-unwrapped
         inputs.wl-overlay.overlays.wl-overlay
         inputs.wl-overlay_cava.overlays.wl-overlay_cava
@@ -103,6 +105,11 @@
           self.packages.${system}.gen-suffix
         ]
         ++ preCommitCheck.enabledPackages;
+      };
+
+      hydraJobs.${system} = {
+        # build against the same nixpkgs instance used for the rest of the system
+        inherit (pkgs) nlock nqdc;
       };
     };
 }

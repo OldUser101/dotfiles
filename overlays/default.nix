@@ -22,6 +22,4 @@ in
 ]
 ++ (mkDefaultOverlays [
   (mkInputPair "lic")
-  (mkInputPair "nlock")
-  (mkInputPair "nqdc")
 ])
