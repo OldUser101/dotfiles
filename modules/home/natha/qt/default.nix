@@ -13,7 +13,7 @@ in
   options.olduser101.qt = {
     enable = mkOption {
       type = types.bool;
-      default = false;
+      default = true;
       description = "Qt theme configuration";
     };
   };

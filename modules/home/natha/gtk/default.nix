@@ -18,7 +18,7 @@ in
   options.olduser101.gtk = {
     enable = mkOption {
       type = types.bool;
-      default = false;
+      default = true;
       description = "Enable GTK configuration";
     };
 
