@@ -89,7 +89,7 @@ in
           };
 
           binds = {
-            "Mod+Return".spawn = "${pkgs.alacritty}/bin/alacritty";
+            "Mod+Return".spawn-sh = "${pkgs.alacritty}/bin/alacritty msg create-window";
             "Mod+F".spawn = "${pkgs.firefox}/bin/firefox";
             "Mod+Comma".spawn = "${pkgs.nlock}/bin/nlock";
             "Mod+Space".spawn = "${pkgs.fuzzel}/bin/fuzzel";
