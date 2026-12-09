@@ -87,6 +87,13 @@ in
           device = "/dev/disk/by-label/DATA";
           fsType = "ext4";
         };
+
+        fileSystems."/nix/store" = {
+          device = "/dev/disk/by-label/STORE";
+          fsType = "ext4";
+          neededForBoot = true;
+          options = [ "noatime" ];
+        };
       };
     };
 
