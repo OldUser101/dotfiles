@@ -1,22 +1,81 @@
 {
   description = "OldUser101 NixOS configuration";
 
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    lic = {
+      url = "git+https://git.ngill.net/lic.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    ngill_net = {
+      url = "git+https://git.ngill.net/personal-site.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    niri = {
+      url = "git+https://git.ngill.net/niri.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nlock = {
+      url = "git+https://git.ngill.net/nlock.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nqdc = {
+      url = "git+https://git.ngill.net/nqdc.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    wl-overlay = {
+      url = "git+https://git.ngill.net/wl-overlay.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    wl-overlay_cava = {
+      url = "git+https://git.ngill.net/wl-overlay_cava.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    way-edges.url = "github:way-edges/way-edges/0.12.1";
+    git-hooks = {
+      url = "github:cachix/git-hooks.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.1.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    mango = {
+      url = "github:OldUser101/mango/d171cbb8c1184ca1bdb3164ac8fb52689d54ac38";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    sway = {
+      url = "github:OldUser101/sway";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+  };
+
   outputs =
     {
       self,
+      nixpkgs,
+      home-manager,
       ...
-    }@args:
+    }:
     let
-      inputs = import ./.tack {
-        overrides = args.tackOverrides or { };
-      };
-
-      inherit (inputs) nixpkgs home-manager;
+      inputs = self.inputs;
 
       system = "x86_64-linux";
       lib = nixpkgs.lib;
 
       overlays = [
+        inputs.niri.overlays.default
         inputs.nqdc.overlays.nqdc
         inputs.nlock.overlays.nlock
         inputs.sway.overlays.sway-unwrapped
@@ -109,7 +168,13 @@
 
       hydraJobs.${system} = {
         # build against the same nixpkgs instance used for the rest of the system
-        inherit (pkgs) nlock nqdc;
+        inherit (pkgs)
+          niri
+          nlock
+          nqdc
+          wl-overlay
+          wl-overlay_cava
+          ;
       };
     };
 }

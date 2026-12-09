@@ -104,10 +104,6 @@ with builtins;
                 # surprisingly useful
                 nqdc
               ]
-              ++ [
-                # this is always wanted for flake management
-                inputs.tack.packages.${system}.default
-              ]
               ++ extraPackages;
 
             system.stateVersion = stateVersion;

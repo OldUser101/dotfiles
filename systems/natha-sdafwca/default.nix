@@ -31,18 +31,11 @@ let
 
       pushd "$WORKTREE" >/dev/null
 
-      GH_TOKEN=$(cat ${config.age.secrets.gh-access-token.path})
-
-      ${inputs.tack.packages.${system}.default}/bin/tack init --resolver
-      RES=$(GH_TOKEN=$GH_TOKEN ${inputs.tack.packages.${system}.default}/bin/tack update)
+      nix flake update
 
       if ! ${pkgs.git}/bin/git diff --quiet --exit-code; then
         ${pkgs.git}/bin/git add .
-        ${pkgs.git}/bin/git commit -F - <<EOF
-      tack: update inputs
-
-      $RES
-      EOF
+        ${pkgs.git}/bin/git commit -m "flake: update lock file"
       fi
 
       popd >/dev/null
@@ -139,13 +132,6 @@ in
     inputs.lanzaboote.nixosModules.lanzaboote
     inputs.agenix.nixosModules.default
     {
-      age.secrets.gh-access-token = {
-        file = ../../secrets/system/gh-access-token.age;
-        mode = "0640";
-        owner = "root";
-        group = "git";
-      };
-
       networking.firewall.allowedTCPPorts = [
         22
         80
@@ -364,7 +350,7 @@ in
         enable = true;
         wantedBy = [ "timers.target" ];
         timerConfig = {
-          OnCalendar = "*-*-* 05:42:00 UTC";
+          OnCalendar = "*-*-* 04:42:00 UTC";
           Persistent = true;
           Unit = "dotfiles-update.service";
         };
@@ -374,7 +360,7 @@ in
         path = with pkgs; [
           git
           openssh
-          inputs.tack.packages.${system}.default
+          nix
         ];
         serviceConfig = {
           Type = "oneshot";
