@@ -3,18 +3,13 @@
   ...
 }:
 {
-  mango ? false,
-  sway ? false,
+  niri ? false,
 }:
 lib.mkMerge [
-  (lib.mkIf mango {
+  (lib.mkIf niri {
     security.polkit.enable = true;
     programs.dconf.enable = true;
-    programs.mango.enable = true;
-  })
-
-  (lib.mkIf sway {
-    security.polkit.enable = true;
-    programs.sway.enable = true;
+    programs.niri.enable = true;
+    services.gnome.gnome-keyring.enable = false;
   })
 ]

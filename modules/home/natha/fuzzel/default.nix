@@ -16,33 +16,9 @@ in
       default = true;
       description = "Enable fuzzel";
     };
-
-    mango = mkOption {
-      type = types.bool;
-      default = config.olduser101.mango.enable;
-      description = "Enable Mango integration";
-    };
-
-    sway = mkOption {
-      type = types.bool;
-      default = config.olduser101.sway.enable;
-      description = "Enable Sway integration";
-    };
   };
 
   config = mkIf cfg.enable {
-    olduser101.mango = mkIf cfg.mango {
-      extraConfig = ''
-        bindo=SUPER,Space,spawn,${pkgs.fuzzel}/bin/fuzzel
-      '';
-    };
-
-    olduser101.sway = mkIf cfg.sway {
-      extraConfig = ''
-        bindsym --no-repeat ${config.wayland.windowManager.sway.config.modifier}+space exec ${pkgs.fuzzel}/bin/fuzzel
-      '';
-    };
-
     programs.fuzzel = {
       enable = true;
       settings = {

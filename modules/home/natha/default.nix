@@ -30,7 +30,7 @@ let
 
         packages.type = "full";
 
-        mango.autoStart = [
+        niri.autoStart = [
           "${pkgs.swaybg}/bin/swaybg -i ${assets}/wallpapers/room.png -m fill"
         ];
       };
@@ -55,7 +55,7 @@ let
 
         packages.type = "full";
 
-        mango.autoStart = [
+        niri.autoStart = [
           "${pkgs.swaybg}/bin/swaybg -i ${assets}/wallpapers/room.png -m fill"
         ];
       };
@@ -67,22 +67,12 @@ let
       ];
 
       olduser101 = {
-        nlock.enable = true;
         htop.showBattery = true;
         wl-overlay.battery = true;
-        sway.enable = true;
-        mango.enable = false;
 
-        sway.outputs =
-          let
-            bg = "${assets}/wallpapers/bars.jpg";
-          in
-          {
-            LVDS-1 = {
-              position = "0 0";
-              bg = "${bg} fill";
-            };
-          };
+        niri.autoStart = [
+          "${pkgs.swaybg}/bin/swaybg -i ${assets}/wallpapers/room.png -m fill"
+        ];
       };
     };
 
@@ -99,13 +89,10 @@ let
         qt.enable = false;
         gtk.enable = false;
         wlsunset.enable = false;
-        zellij.enable = false;
-        swayidle.enable = false;
         shells.bash.enable = false;
         readline.enable = false;
         packages.type = "server";
-        mango.enable = false;
-        sway.enable = false;
+        niri.enable = false;
         wl-overlay.enable = false;
       };
     };
@@ -127,36 +114,14 @@ lib.attrsets.recursiveUpdate {
   home.packages = [ pkgs.gcr_3 ];
 
   olduser101 = {
-    direnv.enable = true;
-    dunst.enable = true;
-    fonts.enable = true;
-    fuzzel.enable = true;
-    htop.enable = true;
-    kak.enable = true;
-    nlock.enable = true;
-    qt.enable = true;
-    gtk.enable = true;
-    wl-overlay.enable = true;
-    wlsunset.enable = true;
-    zellij.enable = true;
-
     packages.type = "minimal";
 
     shells.bash = {
-      enable = true;
-
       shellAliases = {
         update = "systemctl restart pull-updates.service";
         rebuild = "systemctl restart rebuild.service";
         localRebuild = "nixos-rebuild switch --flake ${hostMeta.localDotfiles}#${hostMeta.hostname}";
       };
     };
-
-    swayidle = {
-      enable = true;
-      screenLocker = "${pkgs.nlock}/bin/nlock";
-    };
-
-    sway.screenLocker = "${pkgs.nlock}/bin/nlock";
   };
 } (hosts.${hostName} or { })

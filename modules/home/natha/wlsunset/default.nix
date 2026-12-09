@@ -13,7 +13,7 @@ in
   options.olduser101.wlsunset = {
     enable = mkOption {
       type = types.bool;
-      default = false;
+      default = true;
       description = "Enable wlsunset";
     };
 

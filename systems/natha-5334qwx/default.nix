@@ -39,14 +39,13 @@
 
     security = {
       pam.services = [
-        "swaylock"
         "nlock"
       ];
       sudo = { };
     };
 
     session.sddm = { };
-    wayland.sway = true;
+    wayland.niri = true;
   };
   hostMeta.localDotfiles = "/home/natha/.config/olduser101";
   users = [
@@ -68,9 +67,7 @@
   ];
   extraHomeManagerModules = [
     inputs.nlock.homeManagerModules.default
-    inputs.way-edges.homeManagerModules.default
     inputs.agenix.homeManagerModules.default
     inputs.wl-overlay.homeManagerModules.wl-overlay
-    inputs.mango.hmModules.mango
   ];
 }

@@ -37,7 +37,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    way-edges.url = "github:way-edges/way-edges/0.12.1";
     git-hooks = {
       url = "github:cachix/git-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -48,15 +47,6 @@
     };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.1.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    mango = {
-      url = "github:OldUser101/mango/d171cbb8c1184ca1bdb3164ac8fb52689d54ac38";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    sway = {
-      url = "github:OldUser101/sway";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -78,7 +68,6 @@
         inputs.niri.overlays.default
         inputs.nqdc.overlays.nqdc
         inputs.nlock.overlays.nlock
-        inputs.sway.overlays.sway-unwrapped
         inputs.wl-overlay.overlays.wl-overlay
         inputs.wl-overlay_cava.overlays.wl-overlay_cava
       ]

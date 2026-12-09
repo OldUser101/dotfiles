@@ -23,22 +23,18 @@ in
       description = "Enable wl-overlay battery widget";
     };
 
-    mango = mkOption {
+    niri = mkOption {
       type = types.bool;
-      default = config.olduser101.mango.enable;
-      description = "Enable Mango integration";
+      default = config.olduser101.niri.enable;
+      description = "Enable Niri integration";
     };
   };
 
   config = mkIf cfg.enable {
-    olduser101.mango = mkIf cfg.mango {
+    olduser101.niri = mkIf cfg.niri {
       autoStart = [
         "${pkgs.wl-overlay}/bin/wl-overlay"
       ];
-      extraConfig = ''
-        bindoc=SUPER,Tab,spawn,${pkgs.wl-overlay}/bin/wl-overlayctl overlay show
-        bindrc=SUPER,Tab,spawn,${pkgs.wl-overlay}/bin/wl-overlayctl overlay hide
-      '';
     };
 
     programs.wl-overlay = {

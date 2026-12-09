@@ -8,6 +8,5 @@
 {
   imports = [
     ./bash
-    ./zsh
   ];
 }
