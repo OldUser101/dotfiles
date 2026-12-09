@@ -30,9 +30,17 @@ let
 
         packages.type = "full";
 
-        niri.autoStart = [
-          "${pkgs.swaybg}/bin/swaybg -i ${assets}/wallpapers/room.png -m fill"
-        ];
+        niri = {
+          autoStart = [
+            "${pkgs.swaybg}/bin/swaybg -i ${assets}/wallpapers/room.png -m fill"
+          ];
+
+          outputs = {
+            "eDP-1" = {
+              scale = 1.0;
+            };
+          };
+        };
       };
     };
 

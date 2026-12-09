@@ -22,12 +22,24 @@ in
       default = [ ];
       description = "Shell commands to run on startup";
     };
+
+    outputs = mkOption {
+      type = types.attrs;
+      default = { };
+      description = "Output configuration";
+    };
   };
 
   config = mkIf cfg.enable {
     wayland.windowManager.niri =
       let
         autoStart = builtins.map (s: { spawn-sh-at-startup = s; }) cfg.autoStart;
+        outputs = builtins.map (x: {
+          output = {
+            _args = [ "${x.name}" ];
+          }
+          // x.value;
+        }) (attrsToList cfg.outputs);
       in
       {
         enable = true;
@@ -161,7 +173,7 @@ in
           hotkey-overlay.skip-at-startup = { };
           screenshot-path = "~/pictures/Screenshot_%Y-%m-%d_%H-%M-%S.png";
 
-          _children = autoStart;
+          _children = autoStart ++ outputs;
         };
       };
 
