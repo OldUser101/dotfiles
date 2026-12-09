@@ -78,7 +78,7 @@ with builtins;
               max-jobs = lib.mkDefault cpuCores;
               trusted-users = [ "@wheel" ];
               substituters = [
-                "https://cache.ngill.net"
+                "https://cache.ngill.net?priority=100"
               ];
               trusted-public-keys = [
                 "cache.ngill.net:FVqwXGRsljmpmNvTBzRJKwLv+8V/Qteh7zTyuDW/xFM="
