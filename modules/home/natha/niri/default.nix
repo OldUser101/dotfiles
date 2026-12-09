@@ -69,6 +69,11 @@ in
             };
 
             border.off = { };
+
+            struts = {
+              left = 20;
+              right = 20;
+            };
           };
 
           binds = {
@@ -144,6 +149,11 @@ in
 
             "XF86MonBrightnessUp".spawn-sh = "${pkgs.brightnessctl} --class=backlight set 5%+";
             "XF86MonBrightnessDown".spawn-sh = "${pkgs.brightnessctl} --class=backlight set 5%-";
+          };
+
+          cursor = {
+            xcursor-theme = "Niko";
+            xcursor-size = 12;
           };
 
           prefer-no-csd = { };
