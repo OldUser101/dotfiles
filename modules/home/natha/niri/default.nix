@@ -170,6 +170,7 @@ in
 
           prefer-no-csd = { };
           animations.off = { };
+          window-rule.clip-to-geometry = true;
           hotkey-overlay.skip-at-startup = { };
           screenshot-path = "~/pictures/Screenshot_%Y-%m-%d_%H-%M-%S.png";
 
