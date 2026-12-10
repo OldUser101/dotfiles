@@ -217,7 +217,7 @@ in
             reverse_proxy 127.0.0.1:3000
           '';
           "cache.ngill.net".extraConfig = ''
-            reverse_proxy 127.0.0.1:5000
+            reverse_proxy 127.0.0.1:5001
           '';
         };
       };
@@ -327,7 +327,7 @@ in
         enable = true;
         package = pkgs.nix-serve-ng;
         bindAddress = "127.0.0.1";
-        port = 5000;
+        port = 5001;
         secretKeyFile = "/var/lib/secrets/cache-priv-key.pem";
       };
     }
