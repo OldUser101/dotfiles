@@ -64,6 +64,7 @@ in
         brightnessctl
         pavucontrol
         wl-clipboard
+        nclrc
 
         # man pages
         man-pages

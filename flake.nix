@@ -12,6 +12,10 @@
       url = "git+https://git.ngill.net/lic.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nclrc = {
+      url = "git+https://git.ngill.net/nclrc.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ngill_net = {
       url = "git+https://git.ngill.net/personal-site.git";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -158,6 +162,7 @@
       hydraJobs.${system} = {
         # build against the same nixpkgs instance used for the rest of the system
         inherit (pkgs)
+          nclrc
           niri
           nlock
           nqdc
