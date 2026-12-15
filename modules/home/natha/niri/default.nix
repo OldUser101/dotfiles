@@ -88,6 +88,10 @@ in
             };
           };
 
+          gestures = {
+            hot-corners.off = { };
+          };
+
           binds = {
             "Mod+Return".spawn-sh = "${pkgs.alacritty}/bin/alacritty msg create-window";
             "Mod+F".spawn = "${pkgs.firefox}/bin/firefox";
