@@ -20,6 +20,10 @@
       url = "git+https://git.ngill.net/personal-site.git";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    ngreet = {
+      url = "git+https://git.ngill.net/ngreet.git";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     niri = {
       url = "git+https://git.ngill.net/niri.git";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -72,6 +76,7 @@
         inputs.niri.overlays.default
         inputs.nqdc.overlays.nqdc
         inputs.nlock.overlays.nlock
+        inputs.ngreet.overlays.ngreet
         inputs.wl-overlay.overlays.wl-overlay
         inputs.wl-overlay_cava.overlays.wl-overlay_cava
       ]
@@ -163,6 +168,7 @@
         # build against the same nixpkgs instance used for the rest of the system
         inherit (pkgs)
           nclrc
+          ngreet
           niri
           nlock
           nqdc

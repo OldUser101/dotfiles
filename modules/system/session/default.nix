@@ -6,13 +6,14 @@
   config,
 }:
 {
-  sddm ? null,
+  greetd ? null,
+  ngreet ? null,
 }:
 lib.mkMerge [
   (
-    if (sddm != null) then
+    if (greetd != null) then
       (
-        (import ./sddm {
+        (import ./greetd {
           inherit
             pkgs
             lib
@@ -21,7 +22,24 @@ lib.mkMerge [
             config
             ;
         })
-          sddm
+          greetd
+      )
+    else
+      { }
+  )
+  (
+    if (ngreet != null) then
+      (
+        (import ./ngreet {
+          inherit
+            pkgs
+            lib
+            util
+            modulesPath
+            config
+            ;
+        })
+          ngreet
       )
     else
       { }

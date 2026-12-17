@@ -216,6 +216,26 @@
         "url": "https://git.ngill.net/personal-site.git"
       }
     },
+    "ngreet": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797521235,
+        "narHash": "sha256-0VwuljdA2z4DLl2uX1pbz05jZEzXAn7G5JY/G19L6sE=",
+        "ref": "refs/heads/main",
+        "rev": "ee0333d0e2924bdf77ab388c9f1aa2e949dccc8a",
+        "revCount": 30,
+        "type": "git",
+        "url": "https://git.ngill.net/ngreet.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://git.ngill.net/ngreet.git"
+      }
+    },
     "niri": {
       "inputs": {
         "nixpkgs": [
@@ -324,6 +344,7 @@
         "lic": "lic",
         "nclrc": "nclrc",
         "ngill_net": "ngill_net",
+        "ngreet": "ngreet",
         "niri": "niri",
         "nixpkgs": "nixpkgs",
         "nlock": "nlock",

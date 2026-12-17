@@ -61,7 +61,11 @@
       ];
     };
 
-    session.sddm = { };
+    session = {
+      greetd = { };
+      ngreet = { };
+    };
+
     wayland.niri = true;
   };
   hostMeta.localDotfiles = "/home/natha/.config/olduser101";
@@ -86,6 +90,7 @@
     inputs.agenix.packages.x86_64-linux.default
   ];
   extraNixosModules = [
+    inputs.ngreet.nixosModules.default
     inputs.nlock.nixosModules.default
     inputs.agenix.nixosModules.default
     inputs.lanzaboote.nixosModules.lanzaboote
