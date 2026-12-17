@@ -9,22 +9,15 @@
   programs.ngreet = {
     enable = true;
     settings = {
-      keyboard.xkb = {
-        layout = "gb";
-        options = "compose:ralt";
-      };
-
-      colors = {
-        background = "#1e1e2e";
-        inputBackground = "#11111b";
-        inputBorder = "#cba6f7";
-        inputText = "#cdd6f4";
-        statusBackground = "#11111b";
-        statusBorder = "#cba6f7";
-        statusText = "#cdd6f4";
+      general = {
+        backgroundColor = "#1e1e2e";
       };
 
       input = {
+        backgroundColor = "#11111b";
+        borderColor = "#cba6f7";
+        textColor = "#cdd6f4";
+
         border = 2.0;
         fitToContent = true;
         paddingX = 0.05;
@@ -40,6 +33,10 @@
       };
 
       status = {
+        backgroundColor = "#11111b";
+        borderColor = "#cba6f7";
+        textColor = "#cdd6f4";
+
         border = 2.0;
         paddingX = 8.0;
         paddingY = 8.0;
@@ -50,6 +47,11 @@
           size = 24.0;
           weight = "bold";
         };
+      };
+
+      keyboard.xkb = {
+        layout = "gb";
+        options = "compose:ralt";
       };
 
       user = {
