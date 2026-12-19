@@ -18,7 +18,7 @@
         borderColor = "#cba6f7";
         textColor = "#cdd6f4";
 
-        border = 2.0;
+        borderWidth = 2.0;
         fitToContent = true;
         paddingX = 0.05;
         paddingY = 0.05;
@@ -37,7 +37,7 @@
         borderColor = "#cba6f7";
         textColor = "#cdd6f4";
 
-        border = 2.0;
+        borderWidth = 2.0;
         paddingX = 8.0;
         paddingY = 8.0;
         margin = 16.0;
