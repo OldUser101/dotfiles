@@ -117,11 +117,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797701612,
-        "narHash": "sha256-vsrt3LMW0FZYh1oYJD2IWq3IHsS3ec9Js1DhaBrWd3U=",
+        "lastModified": 1797815796,
+        "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "3c830b3ed879d0919da958ec9f3e30ab54e736bc",
+        "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
         "type": "github"
       },
       "original": {
@@ -279,11 +279,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797466029,
-        "narHash": "sha256-oRCaH6UV10bxfR/GAABP3OuIX0PM5/RWKI5Ykiqdlxw=",
+        "lastModified": 1797766752,
+        "narHash": "sha256-53+e1NgnO+YsTx/D5WChG2/PQIv7vvjXBcenzleECDM=",
         "ref": "refs/heads/main",
-        "rev": "b691115a2af2a741d1d6ccae7ac5bf061f439544",
-        "revCount": 248,
+        "rev": "28c2fc19bf4ea2b282f7610d82cfecc92cc3f068",
+        "revCount": 250,
         "type": "git",
         "url": "https://git.ngill.net/nlock.git"
       },
