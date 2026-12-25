@@ -8,6 +8,7 @@
 {
   type,
   swap ? null,
+  autoScrub ? null,
   extraConfig ? { },
 }:
 let
@@ -103,6 +104,14 @@ lib.mkMerge [
     fileSystems."/boot" = {
       device = "/dev/disk/by-label/BOOT";
       fsType = "ext4";
+    };
+  })
+
+  (lib.mkIf (autoScrub != null) {
+    services.btrfs.autoScrub = {
+      enable = true;
+      interval = "monthly";
+      fileSystems = autoScrub;
     };
   })
 

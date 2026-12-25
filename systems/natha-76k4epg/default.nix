@@ -22,12 +22,22 @@
     fs = {
       type = "efi-default";
       swap.type = "partition";
+      autoScrub = [ "/ext/1" ];
       extraConfig = {
-        fileSystems."/data" = {
-          device = "/dev/disk/by-label/DATA.EXT";
+        fileSystems."/ext/0" = {
+          device = "/dev/disk/by-label/DATA.EXT.0";
           fsType = "btrfs";
           options = [
-            "compress=zstd:1"
+            "compress=zstd"
+            "noatime"
+          ];
+        };
+
+        fileSystems."/ext/1" = {
+          device = "/dev/disk/by-label/DATA.EXT.1";
+          fsType = "btrfs";
+          options = [
+            "compress=zstd"
             "noatime"
           ];
         };
