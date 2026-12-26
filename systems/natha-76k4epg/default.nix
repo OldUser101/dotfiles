@@ -1,7 +1,7 @@
 { pkgs, inputs, ... }:
 
 {
-  kernelPackage = pkgs.linuxPackages_latest;
+  kernelPackage = pkgs.linuxPackages_testing;
   initrdMods = [
     "xhci_pci"
     "ahci"
