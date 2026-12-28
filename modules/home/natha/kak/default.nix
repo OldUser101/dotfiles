@@ -8,6 +8,12 @@
 with lib;
 let
   cfg = config.olduser101.kak;
+
+  kak-olduser = pkgs.kakouneUtils.buildKakounePluginFrom2Nix {
+    pname = "kak-olduser";
+    version = "git";
+    src = ./.;
+  };
 in
 {
   options.olduser101.kak = {
@@ -15,12 +21,6 @@ in
       type = types.bool;
       default = true;
       description = "Enable kakoune";
-    };
-
-    kittyIntegration = mkOption {
-      type = types.bool;
-      default = false;
-      description = "Enable kakoune kitty integration";
     };
 
     extraPlugins = mkOption {
@@ -62,6 +62,7 @@ in
           kak-jj
           kakoune-lsp
           smarttab-kak
+          kak-olduser
         ]
         ++ cfg.extraPlugins;
 
@@ -159,12 +160,6 @@ in
             docstring = "Delete buffer";
             effect = ":db<ret>";
           }
-          (mkIf cfg.kittyIntegration {
-            mode = "normal";
-            key = "<c-e>";
-            docstring = "Open sidetree";
-            effect = ":connect kitty-terminal-window sh -c \"${pkgs.sidetree}/bin/sidetree\"<ret>";
-          })
         ]
         ++ cfg.extraKeyMappings;
       };
