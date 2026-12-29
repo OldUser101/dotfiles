@@ -243,11 +243,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796845691,
-        "narHash": "sha256-zLnvCyLxYiIb/EYr/VA6UyaRk9ZhhSv+JGOEVaY4RwU=",
+        "lastModified": 1798554288,
+        "narHash": "sha256-dvXtwUqqXVGLwmFVaDi1AFBqr3jjlAzD7T1Gz4fk52o=",
         "ref": "refs/heads/main",
-        "rev": "3a4a703b21e55801160e98d98ae3295f1e13910c",
-        "revCount": 3132,
+        "rev": "4591dde4134ce5d45ec071a51848c2a529bc74a7",
+        "revCount": 3184,
         "type": "git",
         "url": "https://git.ngill.net/niri.git"
       },
