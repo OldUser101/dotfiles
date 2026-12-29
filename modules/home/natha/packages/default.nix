@@ -56,6 +56,7 @@ in
       ++ (optionals (cfg.type == "minimal" || cfg.type == "full") [
         # Nix
         nixfmt
+        nh
 
         # Python
         python3
@@ -84,7 +85,7 @@ in
         lic
         gh
         unzip
-        discord
+        discord-phoenix
 
         # One needs an office suite sometimes
         libreoffice-stable
