@@ -223,11 +223,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797719460,
-        "narHash": "sha256-nJY1aYY1kwMQta9ITq1sooeFQDlrxqrQlN/TnTmEUvo=",
+        "lastModified": 1798765040,
+        "narHash": "sha256-a57+jCyYaeb5050IBgd6tFU/o+f8anCiazaOpFqpuEY=",
         "ref": "refs/heads/main",
-        "rev": "9a803f9480ceb6703d7b9a13f66d87230aa5074e",
-        "revCount": 33,
+        "rev": "4bcc8622d19005cc643b88e0605bd36b028cbfb1",
+        "revCount": 34,
         "type": "git",
         "url": "https://git.ngill.net/ngreet.git"
       },
