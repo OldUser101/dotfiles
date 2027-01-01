@@ -70,6 +70,8 @@ let
     };
 
     "natha-5334qwx" = {
+      programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
+
       home.packages = with pkgs; [
         sonobus
 
@@ -79,7 +81,6 @@ let
         moreutils
         nethack
         unnethack
-        discord-phoenix
       ];
 
       olduser101 = {
