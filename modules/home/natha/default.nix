@@ -72,9 +72,18 @@ let
     "natha-5334qwx" = {
       home.packages = with pkgs; [
         sonobus
+
+        # this system doesn't fit nicely into the other categories
+        prismlauncher
+        ascii
+        moreutils
+        nethack
+        unnethack
+        discord-phoenix
       ];
 
       olduser101 = {
+        git.sshKey = sshKey;
         htop.showBattery = true;
         wl-overlay.battery = true;
 
